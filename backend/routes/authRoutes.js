@@ -10,6 +10,8 @@ const {
   resetPassword,
 } = require("../controllers/authController");
 
+
+
 // Authentication routes
 router.post("/signup", signup);
 router.post("/login", login);
