@@ -27,16 +27,15 @@ app.use("/api/budgets", budgetRoutes);
 app.use("/api/goal", goalRoutes);
 
 // Server Port
-const PORT = 9000;
-
+const PORT = process.env.PORT || 9000;
 // Start Server
 const startServer = async () => {
   try {
     await connectdb();
 
-    app.listen(PORT, () => {
-      console.log(`Server is running on port ${PORT}`);
-    });
+   app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server is running on port ${PORT}`);
+});
   } catch (error) {
     console.error("Server startup failed:", error.message);
     process.exit(1);
