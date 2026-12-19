@@ -48,12 +48,14 @@ function Signup() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center md:justify-end p-3 sm:p-5 md:pr-[7%] relative overflow-hidden bg-[#080d1c]">
+    <div className="relative flex h-dvh w-full items-center justify-center overflow-hidden bg-[#080d1c] px-3 py-2 sm:px-5 md:justify-end md:pr-[7%]">
 
-      {/* Background Image */}
+      {/* Background Image - Lazy Loading */}
       <img
         src="./image.png"
         alt="WalletWise background"
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
       />
 
@@ -61,62 +63,62 @@ function Signup() {
       <div className="absolute inset-0 bg-[#080d1c]/15"></div>
 
       {/* Background Effects */}
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/15 rounded-full blur-[120px]"></div>
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-indigo-600/15 rounded-full blur-[120px]"></div>
+      <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-blue-600/15 blur-[120px]"></div>
+      <div className="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-indigo-600/15 blur-[120px]"></div>
 
       {/* Signup Card */}
-      <div className="relative z-10 w-full max-w-[420px] max-h-[calc(100vh-24px)] overflow-y-auto bg-[#111a2e]/90 border border-white/15 rounded-[24px] shadow-2xl backdrop-blur-xl">
+      <div className="signup-card relative z-10 w-full max-w-[380px] max-h-[calc(100dvh-16px)] overflow-y-auto rounded-[20px] border border-white/15 bg-[#111a2e]/90 shadow-2xl backdrop-blur-xl">
 
         {/* Header */}
-        <div className="relative overflow-hidden px-7 py-6 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-950 text-white">
+        <div className="relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-950 px-5 py-4 text-white">
 
-          <div className="absolute -right-16 -top-16 w-40 h-40 border border-white/10 rounded-full"></div>
+          <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full border border-white/10"></div>
 
-          <div className="relative z-10 flex items-center gap-3 mb-4">
-            <div className="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-2xl font-bold">
+          <div className="relative z-10 mb-3 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/15 text-xl font-bold">
               W
             </div>
 
-            <span className="text-xl font-bold">
+            <span className="text-lg font-bold">
               WalletWise
             </span>
           </div>
 
-          <p className="text-cyan-300 text-[10px] font-semibold tracking-[2.5px] uppercase mb-2">
+          <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[2px] text-cyan-300">
             Smart Money Management
           </p>
 
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-xl font-bold">
             Create Your Account
           </h1>
 
-          <p className="mt-2 text-blue-100/80 text-sm leading-5">
+          <p className="mt-1 text-xs leading-5 text-blue-100/80">
             Start managing your money and build better financial habits.
           </p>
         </div>
 
         {/* Form */}
-        <div className="px-7 py-6">
+        <div className="px-5 py-4">
 
-          <div className="mb-5">
-            <p className="text-cyan-400 text-xs font-semibold tracking-widest uppercase mb-1">
+          <div className="mb-3">
+            <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-cyan-400">
               Join WalletWise
             </p>
 
-            <h2 className="text-xl font-bold text-white">
+            <h2 className="text-lg font-bold text-white">
               Sign Up
             </h2>
 
-            <p className="mt-1 text-gray-400 text-sm">
+            <p className="mt-1 text-xs text-gray-400">
               Enter your details to get started.
             </p>
           </div>
 
-          <form onSubmit={handleSignup} className="space-y-4">
+          <form onSubmit={handleSignup} className="space-y-2.5">
 
-          
+            {/* Full Name */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="mb-1 block text-xs font-medium text-gray-300">
                 Full Name
               </label>
 
@@ -126,13 +128,13 @@ function Signup() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full bg-[#1b2942] border border-white/10 text-white placeholder-gray-500 rounded-xl px-4 py-3 text-sm outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10"
+                className="w-full rounded-lg border border-white/10 bg-[#1b2942] px-3 py-2 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10"
               />
             </div>
 
             {/* Email */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="mb-1 block text-xs font-medium text-gray-300">
                 Email Address
               </label>
 
@@ -142,13 +144,13 @@ function Signup() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full bg-[#1b2942] border border-white/10 text-white placeholder-gray-500 rounded-xl px-4 py-3 text-sm outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10"
+                className="w-full rounded-lg border border-white/10 bg-[#1b2942] px-3 py-2 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10"
               />
             </div>
 
             {/* Password */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="mb-1 block text-xs font-medium text-gray-300">
                 Password
               </label>
 
@@ -159,24 +161,24 @@ function Signup() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full bg-[#1b2942] border border-white/10 text-white placeholder-gray-500 rounded-xl px-4 py-3 text-sm outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10"
+                className="w-full rounded-lg border border-white/10 bg-[#1b2942] px-3 py-2 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10"
               />
 
-              <p className="mt-2 text-[11px] text-gray-500">
+              <p className="mt-1 text-[10px] text-gray-500">
                 Minimum 6 characters required.
               </p>
             </div>
 
             {/* Error */}
             {error && (
-              <p className="text-red-400 text-sm bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3">
+              <p className="rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-400">
                 {error}
               </p>
             )}
 
             {/* Success */}
             {message && (
-              <p className="text-green-400 text-sm bg-green-500/10 border border-green-500/20 rounded-xl px-4 py-3">
+              <p className="rounded-lg border border-green-500/20 bg-green-500/10 px-3 py-2 text-xs text-green-400">
                 ✓ {message}
               </p>
             )}
@@ -184,7 +186,7 @@ function Signup() {
             {/* Button */}
             <button
               type="submit"
-              className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold py-3.5 rounded-xl text-sm shadow-lg shadow-blue-600/20 hover:shadow-cyan-500/30 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300"
+              className="w-full rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cyan-500/30 active:scale-[0.98]"
             >
               Create WalletWise Account →
             </button>
@@ -192,28 +194,31 @@ function Signup() {
           </form>
 
           {/* Login Link */}
-          <div className="flex items-center gap-3 my-5">
-            <div className="h-px bg-white/10 flex-1"></div>
-            <span className="text-gray-500 text-[10px]">
+          <div className="my-3 flex items-center gap-3">
+            <div className="h-px flex-1 bg-white/10"></div>
+
+            <span className="text-[9px] text-gray-500">
               ALREADY A MEMBER?
             </span>
-            <div className="h-px bg-white/10 flex-1"></div>
+
+            <div className="h-px flex-1 bg-white/10"></div>
           </div>
 
-          <p className="text-center text-gray-400 text-sm">
+          <p className="text-center text-xs text-gray-400">
             Already have an account?{" "}
             <Link
               to="/login"
-              className="text-cyan-400 font-semibold hover:text-cyan-300"
+              className="font-semibold text-cyan-400 hover:text-cyan-300"
             >
               Login
             </Link>
           </p>
+
         </div>
 
         {/* Footer */}
-        <div className="border-t border-white/10 px-5 py-3 text-center">
-          <p className="text-gray-500 text-[10px]">
+        <div className="border-t border-white/10 px-4 py-2 text-center">
+          <p className="text-[9px] text-gray-500">
             © 2026 WalletWise. All rights reserved.
           </p>
         </div>
