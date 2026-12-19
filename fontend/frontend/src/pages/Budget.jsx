@@ -3,8 +3,7 @@ import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 
-const API_URL = "http://localhost:9000/api/budgets";
-
+const API_URL = "https://walletwise-fj4f.onrender.com/api/budgets";
 const budgetCategories = [
   "Food",
   "Rent",

@@ -17,21 +17,21 @@ function Transactions() {
   const categories =
     type === "income"
       ? [
-          { value: "Salary", label: "💼 Salary" },
-          { value: "Business", label: "🏢 Business" },
-          { value: "Investment", label: "📈 Investment" },
-          { value: "Other Income", label: "💰 Other Income" },
-        ]
+        { value: "Salary", label: "💼 Salary" },
+        { value: "Business", label: "🏢 Business" },
+        { value: "Investment", label: "📈 Investment" },
+        { value: "Other Income", label: "💰 Other Income" },
+      ]
       : [
-          { value: "Food", label: "🍔 Food" },
-          { value: "Rent", label: "🏠 Rent" },
-          { value: "Travel", label: "🚗 Travel" },
-          { value: "Shopping", label: "🛍️ Shopping" },
-          { value: "Bills", label: "🧾 Bills" },
-          { value: "Health", label: "🏥 Health" },
-          { value: "Education", label: "📚 Education" },
-          { value: "Other Expense", label: "📦 Other Expense" },
-        ];
+        { value: "Food", label: "🍔 Food" },
+        { value: "Rent", label: "🏠 Rent" },
+        { value: "Travel", label: "🚗 Travel" },
+        { value: "Shopping", label: "🛍️ Shopping" },
+        { value: "Bills", label: "🧾 Bills" },
+        { value: "Health", label: "🏥 Health" },
+        { value: "Education", label: "📚 Education" },
+        { value: "Other Expense", label: "📦 Other Expense" },
+      ];
 
   const handleTypeChange = (newType) => {
     setType(newType);
@@ -57,19 +57,18 @@ function Transactions() {
       setLoading(true);
 
       const res = await fetch(
-        "http://localhost:9000/api/transactions",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            title: title.trim(),
-            amount: Number(amount),
-            type,
-            category,
-          }),
-        }
+        "https://walletwise-fj4f.onrender.com/api/transactions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title: title.trim(),
+          amount: Number(amount),
+          type,
+          category,
+        }),
+      }
       );
 
       const data = await res.json();
@@ -193,11 +192,10 @@ function Transactions() {
                       <button
                         type="button"
                         onClick={() => handleTypeChange("expense")}
-                        className={`flex items-center justify-center gap-2 rounded-2xl border-2 p-4 font-semibold transition duration-200 ${
-                          type === "expense"
+                        className={`flex items-center justify-center gap-2 rounded-2xl border-2 p-4 font-semibold transition duration-200 ${type === "expense"
                             ? "border-rose-500 bg-rose-500/10 text-rose-300 shadow-lg shadow-rose-950/20"
                             : "border-white/10 bg-white/[0.02] text-slate-400 hover:border-rose-500/40 hover:bg-rose-500/5"
-                        }`}
+                          }`}
                       >
                         <span className="text-xl">↘</span>
                         Expense
@@ -206,11 +204,10 @@ function Transactions() {
                       <button
                         type="button"
                         onClick={() => handleTypeChange("income")}
-                        className={`flex items-center justify-center gap-2 rounded-2xl border-2 p-4 font-semibold transition duration-200 ${
-                          type === "income"
+                        className={`flex items-center justify-center gap-2 rounded-2xl border-2 p-4 font-semibold transition duration-200 ${type === "income"
                             ? "border-emerald-500 bg-emerald-500/10 text-emerald-300 shadow-lg shadow-emerald-950/20"
                             : "border-white/10 bg-white/[0.02] text-slate-400 hover:border-emerald-500/40 hover:bg-emerald-500/5"
-                        }`}
+                          }`}
                       >
                         <span className="text-xl">↗</span>
                         Income
@@ -317,11 +314,10 @@ function Transactions() {
                   {message && (
                     <div
                       role="status"
-                      className={`rounded-xl border p-4 text-sm font-medium ${
-                        message === "success"
+                      className={`rounded-xl border p-4 text-sm font-medium ${message === "success"
                           ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
                           : "border-rose-500/30 bg-rose-500/10 text-rose-300"
-                      }`}
+                        }`}
                     >
                       {message === "success"
                         ? "✓ Transaction added successfully! Redirecting to Dashboard..."
@@ -333,11 +329,10 @@ function Transactions() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-4 font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 ${
-                      type === "income"
+                    className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-4 font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 ${type === "income"
                         ? "bg-gradient-to-r from-emerald-600 to-teal-600 shadow-emerald-950/30 hover:from-emerald-500 hover:to-teal-500"
                         : "bg-gradient-to-r from-blue-600 to-violet-600 shadow-blue-950/30 hover:from-blue-500 hover:to-violet-500"
-                    }`}
+                      }`}
                   >
                     {loading ? (
                       <>
@@ -370,11 +365,10 @@ function Transactions() {
                 <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#11172b] shadow-xl">
 
                   <div
-                    className={`p-6 text-white ${
-                      type === "income"
+                    className={`p-6 text-white ${type === "income"
                         ? "bg-gradient-to-br from-emerald-600 to-teal-700"
                         : "bg-gradient-to-br from-[#273a79] via-[#4141a0] to-[#30245f]"
-                    }`}
+                      }`}
                   >
                     <p className="text-sm font-medium tracking-wider text-white/70">
                       TRANSACTION PREVIEW
@@ -411,11 +405,10 @@ function Transactions() {
                       </span>
 
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${
-                          type === "income"
+                        className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${type === "income"
                             ? "bg-emerald-500/10 text-emerald-400"
                             : "bg-rose-500/10 text-rose-400"
-                        }`}
+                          }`}
                       >
                         {type}
                       </span>

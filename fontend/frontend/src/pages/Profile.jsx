@@ -43,8 +43,7 @@ function Profile() {
       setLoading(true);
 
       const res = await fetch(
-        `http://localhost:9000/api/auth/profile/${user.id}`,
-        {
+`https://walletwise-fj4f.onrender.com/api/auth/profile/${user.id}`,        {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",

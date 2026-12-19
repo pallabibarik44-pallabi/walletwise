@@ -23,8 +23,7 @@ function Dashboard() {
   useEffect(() => {
     const fetchTransactions = async () => {
       try {
-        const res = await fetch("http://localhost:9000/api/transactions");
-
+const res = await fetch("https://walletwise-fj4f.onrender.com/api/transactions");
         if (!res.ok) {
           throw new Error("Failed to fetch transactions");
         }

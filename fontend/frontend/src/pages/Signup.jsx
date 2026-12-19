@@ -19,13 +19,16 @@ function Signup() {
     setMessage("");
 
     try {
-      const res = await fetch("http://localhost:9000/api/auth/signup", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ name, email, password }),
-      });
+      const res = await fetch(
+        "https://walletwise-fj4f.onrender.com/api/auth/signup",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ name, email, password }),
+        }
+      );
 
       const data = await res.json();
 
@@ -50,7 +53,7 @@ function Signup() {
   return (
     <div className="relative flex h-dvh w-full items-center justify-center overflow-hidden bg-[#080d1c] px-3 py-2 sm:px-5 md:justify-end md:pr-[7%]">
 
-      {/* Background Image - Lazy Loading */}
+      {/* Background Image */}
       <img
         src="./image.png"
         alt="WalletWise background"
@@ -79,9 +82,7 @@ function Signup() {
               W
             </div>
 
-            <span className="text-lg font-bold">
-              WalletWise
-            </span>
+            <span className="text-lg font-bold">WalletWise</span>
           </div>
 
           <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[2px] text-cyan-300">
@@ -105,9 +106,7 @@ function Signup() {
               Join WalletWise
             </p>
 
-            <h2 className="text-lg font-bold text-white">
-              Sign Up
-            </h2>
+            <h2 className="text-lg font-bold text-white">Sign Up</h2>
 
             <p className="mt-1 text-xs text-gray-400">
               Enter your details to get started.
